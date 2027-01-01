@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docledger-local"
+version = "0.1.0"
+description = "Incremental local document-to-Markdown pipeline with source and output verification"
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"
+license = "MIT"
+keywords = ["markdown", "documents", "local-ai", "provenance"]
+classifiers = ["Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+office = ["markitdown[pdf,docx,xlsx,pptx]==0.1.8"]
+
+[project.scripts]
+docledger = "docledger_local.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docledger_local"]
